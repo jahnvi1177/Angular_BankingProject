@@ -1,0 +1,38 @@
+<div class="container">
+
+  <h2>Bank Transactions</h2>
+
+  <div class="filter-box">
+    <input type="date" [(ngModel)]="selectedDate" (change)="errorMessage=''" />
+    <button (click)="filterByDate()">Filter</button>
+  </div>
+
+  <p *ngIf="errorMessage" class="error">
+    {{ errorMessage }}
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Description</th>
+        <th>Type</th>
+        <th (click)="sortByAmount()" style="cursor:pointer;">
+          Amount ($)
+        </th>
+        <th>Balance</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let txn of filteredTransactions">
+        <td>{{ txn.date }}</td>
+        <td>{{ txn.description }}</td>
+        <td>{{ txn.type }}</td>
+        <td>{{ txn.amount }}</td>
+        <td>{{ txn.balance }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
